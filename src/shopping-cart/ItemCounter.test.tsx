@@ -50,4 +50,20 @@ describe("ItemCounter", () => {
 
     expect(screen.getByText("0")).toBeDefined();
   });
+
+  test("should change to green when count is greater than zero", () => {
+    render(<ItemCounter name={"test item"} quantity={1} />);
+
+    const itemText = screen.getByText("test item");
+
+    expect(itemText.style.color).toBe('green');
+  });
+
+    test("should change to black when count is zero", () => {
+    render(<ItemCounter name={"test item"} quantity={0} />);
+
+    const itemText = screen.getByText("test item");
+
+    expect(itemText.style.color).toBe('black');
+  });
 });
